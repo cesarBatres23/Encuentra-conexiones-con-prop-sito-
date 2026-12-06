@@ -92,6 +92,80 @@ footer{background:#263d32;color:white;text-align:center;padding:28px 15px;font-s
 <footer>
 <p>© 2026 Encuentra conexiones con propósito</p>
 <p>Conectando vidas con respeto y propósito.</p>
-</footer>
+</footer> <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const opciones = document.querySelectorAll(".option");
+
+  const fondo = document.createElement("div");
+  fondo.style.cssText = `
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,.65); z-index:9999;
+    align-items:center; justify-content:center;
+    padding:20px;
+  `;
+
+  const panel = document.createElement("div");
+  panel.style.cssText = `
+    background:white; color:#315b49;
+    padding:30px; border-radius:18px;
+    max-width:400px; width:100%;
+    text-align:center; font-family:Arial;
+  `;
+
+  const titulo = document.createElement("h2");
+  const descripcion = document.createElement("p");
+  const cerrar = document.createElement("button");
+
+  cerrar.textContent = "Cerrar";
+  cerrar.style.cssText = `
+    background:#315b49; color:white;
+    border:0; padding:13px 30px;
+    border-radius:25px; font-size:16px;
+  `;
+
+  panel.append(titulo, descripcion, cerrar);
+  fondo.appendChild(panel);
+  document.body.appendChild(fondo);
+
+  function cerrarPanel() {
+    fondo.style.display = "none";
+  }
+
+  cerrar.addEventListener("click", cerrarPanel);
+
+  fondo.addEventListener("click", function(e) {
+    if (e.target === fondo) cerrarPanel();
+  });
+
+  opciones.forEach(function(opcion) {
+    opcion.style.cursor = "pointer";
+    opcion.setAttribute("role", "button");
+    opcion.setAttribute("tabindex", "0");
+
+    function abrir() {
+      const encabezado = opcion.querySelector("h3");
+      const texto = opcion.querySelector("p");
+
+      titulo.textContent = encabezado
+        ? encabezado.textContent : "Nuestra comunidad";
+
+      descripcion.textContent = texto
+        ? texto.textContent
+        : "Estamos preparando esta experiencia para ti.";
+
+      fondo.style.display = "flex";
+    }
+
+    opcion.addEventListener("click", abrir);
+
+    opcion.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrir();
+      }
+    });
+  });
+});
+</script>
 </body>
 </html>
